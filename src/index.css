@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --color-bg: #0f1b2d;
+  --color-surface: #152236;
+  --color-surface-2: #1c2e45;
+  --color-border: rgba(255,255,255,0.08);
+  --color-brand: #ff5c1a;
+  --color-brand-glow: rgba(255, 92, 26, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: #e8eef5;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: rgba(255,92,26,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,92,26,0.6); }
+
+/* Phase timeline connector */
+.phase-connector {
+  position: absolute;
+  left: 19px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, currentColor 10%, currentColor 90%, transparent);
+  opacity: 0.2;
+}
+
+/* Day card stagger animation */
+.day-card {
+  opacity: 0;
+  animation: fadeUp 0.4s ease forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* APS badge shimmer */
+.aps-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.aps-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,92,26,0.15), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  60%  { transform: translateX(100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Progress bar fill animation */
+.progress-fill {
+  transition: width 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(21, 34, 54, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+}
+
+/* Content prose overrides for dark theme */
+.prose-dark {
+  --tw-prose-body: #c4d0e0;
+  --tw-prose-headings: #e8eef5;
+  --tw-prose-lead: #9badbf;
+  --tw-prose-links: #ff5c1a;
+  --tw-prose-bold: #e8eef5;
+  --tw-prose-counters: #9badbf;
+  --tw-prose-bullets: #9badbf;
+  --tw-prose-hr: rgba(255,255,255,0.08);
+  --tw-prose-quotes: #9badbf;
+  --tw-prose-quote-borders: #ff5c1a;
+  --tw-prose-captions: #6b7f96;
+  --tw-prose-code: #ff5c1a;
+  --tw-prose-pre-code: #c4d0e0;
+  --tw-prose-pre-bg: rgba(21, 34, 54, 0.9);
+  --tw-prose-th-borders: rgba(255,255,255,0.12);
+  --tw-prose-td-borders: rgba(255,255,255,0.06);
+}
+
+.prose-dark table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.prose-dark th {
+  background: rgba(255, 92, 26, 0.1);
+  color: #ff5c1a;
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+.prose-dark td, .prose-dark th {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.prose-dark blockquote {
+  border-left-color: #ff5c1a;
+  background: rgba(255, 92, 26, 0.06);
+  padding: 0.75rem 1rem;
+  border-radius: 0 8px 8px 0;
+}
+.prose-dark code {
+  background: rgba(255,92,26,0.1);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
