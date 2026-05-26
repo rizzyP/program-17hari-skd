@@ -3,14 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --font-display: 'Syne', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
-  --color-bg: #0f1b2d;
-  --color-surface: #152236;
-  --color-surface-2: #1c2e45;
-  --color-border: rgba(255,255,255,0.08);
-  --color-brand: #ff5c1a;
-  --color-brand-glow: rgba(255, 92, 26, 0.25);
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --color-bg: #F5F5F7;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F5F5F7;
+  --color-border: rgba(0,0,0,0.08);
+  --color-brand: #0071E3;
+  --color-brand-glow: rgba(0, 113, 227, 0.15);
 }
 
 * {
@@ -25,7 +25,7 @@ html {
 body {
   font-family: var(--font-body);
   background-color: var(--color-bg);
-  color: #e8eef5;
+  color: #1D1D1F;
   line-height: 1.6;
   margin: 0;
   padding: 0;
@@ -41,8 +41,8 @@ body {
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--color-bg); }
-::-webkit-scrollbar-thumb { background: rgba(255,92,26,0.3); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(255,92,26,0.6); }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.25); }
 
 /* Phase timeline connector */
 .phase-connector {
@@ -52,7 +52,7 @@ body {
   bottom: 0;
   width: 2px;
   background: linear-gradient(to bottom, transparent, currentColor 10%, currentColor 90%, transparent);
-  opacity: 0.2;
+  opacity: 0.15;
 }
 
 /* Day card stagger animation */
@@ -75,7 +75,7 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255,92,26,0.15), transparent);
+  background: linear-gradient(90deg, transparent, rgba(0,113,227,0.08), transparent);
   transform: translateX(-100%);
   animation: shimmer 3s ease-in-out infinite;
 }
@@ -93,56 +93,57 @@ body {
 
 /* Glassmorphism card */
 .glass-card {
-  background: rgba(21, 34, 54, 0.8);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--color-border);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.04);
 }
 
-/* Content prose overrides for dark theme */
-.prose-dark {
-  --tw-prose-body: #c4d0e0;
-  --tw-prose-headings: #e8eef5;
-  --tw-prose-lead: #9badbf;
-  --tw-prose-links: #ff5c1a;
-  --tw-prose-bold: #e8eef5;
-  --tw-prose-counters: #9badbf;
-  --tw-prose-bullets: #9badbf;
-  --tw-prose-hr: rgba(255,255,255,0.08);
-  --tw-prose-quotes: #9badbf;
-  --tw-prose-quote-borders: #ff5c1a;
-  --tw-prose-captions: #6b7f96;
-  --tw-prose-code: #ff5c1a;
-  --tw-prose-pre-code: #c4d0e0;
-  --tw-prose-pre-bg: rgba(21, 34, 54, 0.9);
-  --tw-prose-th-borders: rgba(255,255,255,0.12);
-  --tw-prose-td-borders: rgba(255,255,255,0.06);
+/* Content prose overrides for Apple light theme */
+.prose-apple {
+  --tw-prose-body: #1D1D1F;
+  --tw-prose-headings: #000000;
+  --tw-prose-lead: #86868B;
+  --tw-prose-links: #0071E3;
+  --tw-prose-bold: #000000;
+  --tw-prose-counters: #86868B;
+  --tw-prose-bullets: #86868B;
+  --tw-prose-hr: rgba(0,0,0,0.08);
+  --tw-prose-quotes: #86868B;
+  --tw-prose-quote-borders: #0071E3;
+  --tw-prose-captions: #86868B;
+  --tw-prose-code: #0071E3;
+  --tw-prose-pre-code: #1D1D1F;
+  --tw-prose-pre-bg: #F5F5F7;
+  --tw-prose-th-borders: rgba(0,0,0,0.12);
+  --tw-prose-td-borders: rgba(0,0,0,0.06);
 }
 
-.prose-dark table {
+.prose-apple table {
   border-collapse: collapse;
   width: 100%;
 }
-.prose-dark th {
-  background: rgba(255, 92, 26, 0.1);
-  color: #ff5c1a;
+.prose-apple th {
+  background: rgba(0, 113, 227, 0.05);
+  color: #0071E3;
   font-family: var(--font-display);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   font-size: 0.75rem;
   text-transform: uppercase;
 }
-.prose-dark td, .prose-dark th {
+.prose-apple td, .prose-apple th {
   padding: 0.6rem 0.75rem;
-  border: 1px solid rgba(255,255,255,0.07);
+  border: 1px solid rgba(0,0,0,0.06);
 }
-.prose-dark blockquote {
-  border-left-color: #ff5c1a;
-  background: rgba(255, 92, 26, 0.06);
+.prose-apple blockquote {
+  border-left-color: #0071E3;
+  background: rgba(0, 113, 227, 0.03);
   padding: 0.75rem 1rem;
   border-radius: 0 8px 8px 0;
 }
-.prose-dark code {
-  background: rgba(255,92,26,0.1);
+.prose-apple code {
+  background: rgba(0,113,227,0.06);
   padding: 0.1em 0.4em;
   border-radius: 4px;
   font-size: 0.85em;

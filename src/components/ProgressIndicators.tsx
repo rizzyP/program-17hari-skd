@@ -7,14 +7,14 @@ interface ProgressRingProps {
   color?: string;
 }
 
-export function ProgressRing({ percent, size = 64, stroke = 5, color = '#ff5c1a' }: ProgressRingProps) {
+export function ProgressRing({ percent, size = 64, stroke = 5, color = '#0071E3' }: ProgressRingProps) {
   const r = (size - stroke) / 2;
   const circ = 2 * Math.PI * r;
   const offset = circ - (percent / 100) * circ;
 
   return (
     <svg width={size} height={size} className="rotate-[-90deg]">
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth={stroke} />
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(0,0,0,0.06)" strokeWidth={stroke} />
       <circle
         cx={size / 2} cy={size / 2} r={r}
         fill="none"
@@ -36,16 +36,16 @@ interface ProgressBarProps {
   showLabel?: boolean;
 }
 
-export function ProgressBar({ percent, color = '#ff5c1a', className, showLabel = false }: ProgressBarProps) {
+export function ProgressBar({ percent, color = '#0071E3', className, showLabel = false }: ProgressBarProps) {
   return (
     <div className={cn('w-full', className)}>
       {showLabel && (
         <div className="flex justify-between text-xs mb-1.5">
-          <span className="text-white/50">Progress</span>
+          <span className="text-[#86868B]">Progress</span>
           <span className="font-semibold" style={{ color }}>{percent}%</span>
         </div>
       )}
-      <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
+      <div className="h-1.5 bg-black/5 rounded-full overflow-hidden">
         <div
           className="h-full rounded-full progress-fill"
           style={{ width: `${percent}%`, background: `linear-gradient(90deg, ${color}88, ${color})` }}

@@ -16,18 +16,18 @@ export function PhaseHeader({ phase, completedCount }: PhaseHeaderProps) {
   return (
     <div className={cn(
       'relative rounded-xl p-4 mb-2 overflow-hidden',
-      'border border-white/[0.06]',
+      'border border-black/5',
       PHASE_BG[phase.color],
     )}>
       {/* Background glow */}
       <div
-        className="absolute top-0 right-0 w-24 h-full opacity-20 pointer-events-none"
+        className="absolute top-0 right-0 w-24 h-full opacity-10 pointer-events-none"
         style={{ background: `radial-gradient(ellipse at right top, ${PHASE_ACCENT[phase.color]}, transparent 70%)` }}
       />
 
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className={cn('w-8 h-8 rounded-lg flex items-center justify-center text-lg flex-shrink-0', PHASE_BG[phase.color])}>
+          <div className={cn('w-8 h-8 rounded-lg flex items-center justify-center text-lg flex-shrink-0 bg-white shadow-sm border border-black/5')}>
             {phase.icon}
           </div>
           <div>
@@ -36,18 +36,18 @@ export function PhaseHeader({ phase, completedCount }: PhaseHeaderProps) {
                 Fase {phase.id} — {phase.name}
               </h3>
               {isDone && (
-                <span className="text-[10px] bg-green-500/20 text-green-400 px-1.5 py-0.5 rounded-full font-semibold">
+                <span className="text-[10px] bg-green-50 text-green-600 border border-green-200 px-1.5 py-0.5 rounded-full font-semibold">
                   ✓ Done
                 </span>
               )}
             </div>
-            <p className="text-white/40 text-[11px] mt-0.5">{phase.fullName} · Hari {phase.days[0]}–{phase.days[phase.days.length - 1]}</p>
+            <p className="text-[#86868B] text-[11px] mt-0.5">{phase.fullName} · Hari {phase.days[0]}–{phase.days[phase.days.length - 1]}</p>
           </div>
         </div>
 
-        <div className="text-right flex-shrink-0">
+        <div className="text-right flex-shrink-0 z-10">
           <span className={cn('text-sm font-bold font-display', PHASE_TEXT[phase.color])}>
-            {completedCount}<span className="text-white/20">/{totalDays}</span>
+            {completedCount}<span className="text-black/20 font-medium">/{totalDays}</span>
           </span>
         </div>
       </div>
